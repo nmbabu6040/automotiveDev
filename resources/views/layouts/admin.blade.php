@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Automotive | Admin Dashboard</title>
 
     {{-- site icon --}}
@@ -766,6 +767,16 @@
                 applyTheme(newTheme);
             });
         })();
+    </script>
+
+    <script>
+        window.csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': window.csrfToken
+            }
+        });
     </script>
     @stack('scripts')
 </body>

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="description" content="Automotive website template" />
 
     {{-- Website Title --}}
@@ -254,6 +254,15 @@
 
     <!-- Custom JS -->
     <script src="{{ asset('frontend/js/custom.js') }}"></script>
+    <script>
+        window.csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': window.csrfToken
+            }
+        });
+    </script>
     @stack('scripts')
 </body>
 
